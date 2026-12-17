@@ -1,4 +1,5 @@
 <script setup>
+import StartPage from './components/StartPage.vue';
 import Header from './components/ui/Header.vue';
 
 
@@ -9,7 +10,7 @@ import Header from './components/ui/Header.vue';
         <Header/>
     </header>
     <main>
-
+        <StartPage/>
     </main>
     <footer>
         

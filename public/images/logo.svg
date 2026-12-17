@@ -1,0 +1,36 @@
+<svg viewBox="0 0 90 52" width="220px" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="#20221E" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 20 L45 6 L70 20" stroke-width="2.6" />
+    <path d="M28 20 L45 11 L62 20" stroke-width="2" opacity="0.75" />
+  </g>
+
+  <!-- Буква D -->
+  <path
+    d="M27 25 V35 H30.5 C37 35 37 25 30.5 25 Z"
+    fill="none"
+    stroke="#20221E"
+    stroke-width="1.8"
+    stroke-linecap="square"
+    stroke-linejoin="round"
+  />
+
+  <!-- Буква O -->
+  <path
+    d="M45 25 C38.5 25 38.5 35 45 35 C51.5 35 51.5 25 45 25 Z"
+    fill="none"
+    stroke="#895344"
+    stroke-width="1.8"
+    stroke-linecap="square"
+    stroke-linejoin="round"
+  />
+
+  <!-- Буква N -->
+  <path
+    d="M55 35 V25 L63 35 V25"
+    fill="none"
+    stroke="#20221E"
+    stroke-width="1.8"
+    stroke-linecap="square"
+    stroke-linejoin="round"
+  />
+</svg>
