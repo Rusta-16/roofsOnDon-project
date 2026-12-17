@@ -13,39 +13,87 @@ const name = ref('')
 const phone = ref('')
 const comment = ref('')
 const confirmed = ref(false)
+
 const message = ref('')
 const success = ref(false)
+const loading = ref(false)
 
-// Заполняем комментарий, когда пользователь выбирает товар в каталоге.
+// Заполняем комментарий при выборе товара в каталоге.
 watch(() => props.selectedMaterial, (material) => {
     if (material) {
         comment.value = 'Интересует: ' + material
         message.value = ''
+        success.value = false
     }
 })
 
-function checkForm() {
-    success.value = false
+// Проверка и отправка формы в Telegram.
+async function sendForm() {
+    if (loading.value) return
 
+    success.value = false
+    message.value = ''
+
+    // Проверка имени.
     if (name.value.trim().length < 2) {
         message.value = 'Введите имя (не менее двух символов).'
         return
     }
 
-    const digits = phone.value.replace(/\D/g, '')
-
-    if (!/^\+?[0-9()\s-]+$/.test(phone.value.trim()) || !/^[78]\d{10}$/.test(digits)) {
-        message.value = 'Введите номер телефона в формате +7 (900) 000-00-00 или 8 (900) 000-00-00.'
+    // Проверка телефона.
+    if (!phone.value.trim()) {
+        message.value = 'Введите номер телефона.'
         return
     }
 
+    // Проверка подтверждения.
     if (!confirmed.value) {
         message.value = 'Подтвердите, что используете тестовые данные.'
         return
     }
 
-    success.value = true
-    message.value = 'Проверка пройдена. Тестовая заявка не отправлена.'
+    loading.value = true
+
+    try {
+        const res = await fetch('/api/send', {
+            method: 'POST',
+
+            headers: {
+                'Content-Type': 'application/json'
+            },
+
+            body: JSON.stringify({
+                fio: name.value.trim(),
+                tel: phone.value.trim(),
+                comment: comment.value.trim()
+            })
+        })
+
+        const data = await res.json()
+
+        if (!res.ok || !data.ok) {
+            throw new Error(data.error || 'Ошибка отправки')
+        }
+
+        success.value = true
+        message.value = 'Спасибо! Ваша заявка успешно отправлена.'
+
+        // Очищаем форму.
+        name.value = ''
+        phone.value = ''
+        comment.value = ''
+        confirmed.value = false
+
+    } catch (error) {
+        success.value = false
+        message.value = 'Не удалось отправить заявку. Попробуйте ещё раз.'
+
+        console.error('Ошибка отправки:', error)
+        
+
+    } finally {
+        loading.value = false
+    }
 }
 </script>
 
@@ -58,43 +106,52 @@ function checkForm() {
             <h2>Обсудим вашу кровлю?</h2>
 
             <p>
-                Оставьте запрос на подбор материалов, расчёт по проекту или консультацию.
+                Оставьте запрос на подбор материалов,
+                расчёт по проекту или консультацию.
             </p>
 
             <p class="demoNote">
-                Учебный режим: форма проверяет поля, но не отправляет и не сохраняет контактные данные.
-                Используйте вымышленные данные.
+                Учебный режим: заявки отправляются в Telegram.
+                Используйте только вымышленные данные.
             </p>
         </div>
 
-        <form class="callbackForm" autocomplete="off" novalidate
-            @submit.prevent="checkForm" @input="message = ''">
+        <form class="callbackForm" autocomplete="off" novalidate @submit.prevent="sendForm"
+            @input="message = ''; success = false">
 
             <div class="formField">
                 <label for="contactName">Ваше имя</label>
-                <input id="contactName" v-model="name" type="text" placeholder="Иван"
-                    minlength="2" maxlength="100" required>
+
+                <input id="contactName" v-model="name" type="text" placeholder="Иван" minlength="2" maxlength="100"
+                    :disabled="loading" required>
             </div>
 
             <div class="formField">
                 <label for="contactPhone">Телефон</label>
-                <input id="contactPhone" v-model="phone" type="tel" placeholder="+7 (900) 000-00-00"
-                    maxlength="24" required>
+
+                <input id="contactPhone" v-model="phone" type="tel" placeholder="+7 (900) 000-00-00" maxlength="24"
+                    :disabled="loading" required>
             </div>
 
             <div class="formField">
-                <label for="contactComment">Комментарий (необязательно)</label>
+                <label for="contactComment">
+                    Комментарий (необязательно)
+                </label>
+
                 <textarea id="contactComment" v-model="comment" rows="4" maxlength="500"
-                    placeholder="Расскажите о вашем проекте"></textarea>
+                    placeholder="Расскажите о вашем проекте" :disabled="loading"></textarea>
             </div>
 
             <label class="confirmField">
-                <input v-model="confirmed" type="checkbox" required>
-                <span>Подтверждаю, что использую тестовые данные</span>
+                <input v-model="confirmed" type="checkbox" :disabled="loading" required>
+
+                <span>
+                    Подтверждаю, что использую тестовые данные
+                </span>
             </label>
 
-            <BaseButton type="submit" class="submitButton">
-                Проверить заявку →
+            <BaseButton type="submit" class="submitButton" :disabled="loading">
+                {{ loading ? 'Отправляем...' : 'Отправить заявку →' }}
             </BaseButton>
 
             <p v-if="message" class="formMessage" :class="{ success: success }" role="status">
@@ -105,6 +162,7 @@ function checkForm() {
 
     </section>
 </template>
+
 
 <style lang="scss" scoped>
 .contactsSection {
