@@ -51,6 +51,7 @@ const services = [
                 v-for="(service, index) in services"
                 :key="service.id"
                 :service="service"
+                :id="'service-' + service.id"
                 :large="index === 0"
             />
         </div>
@@ -71,15 +72,12 @@ const services = [
 
 <style lang="scss" scoped>
 .servicesSection {
-    --color-card: #f7f5ef;
-    --color-border: #b5b4a1;
-
     display: flex;
     flex-direction: column;
     width: 100%;
-    max-width: 76rem;
+    max-width: var(--section-max-width);
     margin: 0 auto;
-    padding: clamp(2rem, 4vw, 4rem) clamp(1rem, 3vw, 2rem);
+    padding: clamp(2rem, 4vw, 4rem) var(--section-padding);
     gap: clamp(1rem, 2vw, 1.5rem);
     background-color: var(--color-background);
 

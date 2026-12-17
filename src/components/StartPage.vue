@@ -1,4 +1,5 @@
 <script setup>
+import BaseButton from './ui/BaseButton.vue'
 
 </script>
 
@@ -25,12 +26,12 @@
 
             <div class="buttonBlock">
 
-                <a class="calculateButton" href="#contacts">
+                <BaseButton class="calculateButton" href="#contacts">
                     Рассчитать стоимость →
-                </a>
+                </BaseButton>
 
-                <a class="portfolioLink" href="#portfolio">
-                    Посмотреть наши работы →
+                <a class="portfolioLink" href="#services">
+                    Посмотреть наши услуги →
                 </a>
 
             </div>
@@ -38,17 +39,17 @@
             <div class="advantages">
 
                 <div class="advantage">
-                    <img src="/public/svg/icon2.svg" alt="">
+                    <img src="/svg/icon2.svg" alt="">
                     <p>Гарантия на работы</p>
                 </div>
 
                 <div class="advantage">
-                    <img src="/public/svg/icon3.svg" alt="">
+                    <img src="/svg/icon3.svg" alt="">
                     <p>Соблюдаем сроки</p>
                 </div>
 
                 <div class="advantage">
-                    <img src="/public/svg/icon4.svg" alt="">
+                    <img src="/svg/icon4.svg" alt="">
                     <p>Опытные специалисты</p>
                 </div>
 
@@ -68,9 +69,8 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    flex: 1;
+    flex: 0 0 auto;
     width: 100%;
-    height: 100vh;
     background-color: var(--color-background);
 
     .startDescription {
@@ -80,12 +80,13 @@
         align-items: center;
         text-align: center;
         gap: clamp(1rem, 2vw, 2rem);
-        padding: clamp(1rem, 4vw, 4rem);
+        padding: clamp(1rem, 4vw, 4rem) var(--section-padding);
         z-index: 1;
 
         .title {
             display: flex;
             flex-direction: column;
+            align-items: center;
             gap: 0.35rem;
 
             .subtitle {
@@ -112,7 +113,7 @@
         }
 
         p {
-            font-size: clamp(1.3rem, 1.7vw, 1.6rem);
+            font-size: clamp(1rem, 1.7vw, 1.5rem);
             font-weight: 500;
             max-width: 40rem;
         }
@@ -124,23 +125,13 @@
             gap: 0.5rem;
 
             .calculateButton {
-                border: solid 2px var(--color-accent);
-                border-radius: 2rem;
+                border-width: 2px;
                 padding: 0.6rem 1.2rem;
-                color: var(--color-accent);
                 font-size: clamp(0.9rem, 1.2vw, 1.1rem);
-                font-weight: 600;
-                transition: all 0.3s ease-in-out;
-
-                &:hover {
-                    background-color: var(--color-accent);
-                    color: var(--color-white);
-                }
             }
 
             .portfolioLink {
                 color: var(--color-primary);
-                padding-left: 2%;
                 font-size: clamp(0.8rem, 0.95vw, 1.5rem);
                 font-weight: 600;
                 text-decoration: underline;
@@ -161,10 +152,15 @@
                 display: flex;
                 flex-direction: row;
                 align-items: center;
-                gap: 1rem;
+                gap: 0.6rem;
+
+                img {
+                    width: clamp(1.5rem, 3vw, 2.4rem);
+                    height: auto;
+                    flex-shrink: 0;
+                }
 
                 p {
-
                     font-size: clamp(0.875rem, 1vw, 1rem);
                 }
             }
@@ -184,14 +180,17 @@
 
     @media (min-width: 1100px) {
         flex-direction: row;
-        .title{
-            justify-content: center;
-        }
+        min-height: calc(100svh - var(--desktop-header-height));
+
         .startDescription {
             width: 55%;
             justify-content: center;
             align-items: flex-start;
             text-align: left;
+
+            .title {
+                align-items: flex-start;
+            }
 
             h1 {
                 font-size: clamp(1.8rem, 3vw, 3.2rem);
@@ -222,7 +221,7 @@
                 height: 100%;
                 object-fit: cover;
                 object-position: right center;
-                mask-image: linear-gradient(to right, transparent 5%, black 35%);
+                mask-image: linear-gradient(to right, transparent 22%, black 55%);
             }
         }
     }

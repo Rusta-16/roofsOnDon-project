@@ -2,6 +2,7 @@
 import { ref, computed } from 'vue'
 import { categories, products } from '../data/catalog.js'
 import ProductCard from './ui/ProductCard.vue'
+import BaseButton from './ui/BaseButton.vue'
 
 defineEmits(['select'])
 
@@ -76,16 +77,12 @@ function changeCategory(category) {
 
 <style lang="scss" scoped>
 .catalogSection {
-    --color-card: #f7f5ef;
-    --color-border: #b5b4a1;
-    --color-banner: #d3d5c2;
-
     display: flex;
     flex-direction: column;
     width: 100%;
-    max-width: 76rem;
+    max-width: var(--section-max-width);
     margin: 0 auto;
-    padding: clamp(2rem, 4vw, 4rem) clamp(1rem, 3vw, 2rem);
+    padding: clamp(2rem, 4vw, 4rem) var(--section-padding);
     background-color: var(--color-background);
     gap: clamp(1rem, 2vw, 1.5rem);
 
@@ -151,7 +148,7 @@ function changeCategory(category) {
 
     .catalogGrid {
         display: grid;
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: clamp(1rem, 2vw, 1.4rem);
     }
 

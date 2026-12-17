@@ -112,9 +112,9 @@ function checkForm() {
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
     width: 100%;
-    max-width: 90rem;
+    max-width: var(--section-max-width);
     margin: 0 auto;
-    padding: clamp(2rem, 6vw, 6rem) clamp(1rem, 3vw, 2rem);
+    padding: clamp(2rem, 6vw, 6rem) var(--section-padding);
     gap: clamp(1.5rem, 4vw, 4rem);
     background-color: var(--color-background);
 

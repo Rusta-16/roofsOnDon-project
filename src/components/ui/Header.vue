@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue'
+import BaseButton from './BaseButton.vue'
 
 const menuOpen = ref(false)
 </script>
@@ -23,10 +24,12 @@ const menuOpen = ref(false)
                 8-951-501-63-78
             </a>
 
-            <button type="button">Заказать звонок</button>
+            <BaseButton href="#contacts" class="callbackButton" @click="menuOpen = false">
+                Заказать звонок
+            </BaseButton>
         </div>
 
-        <button class="burgerButton" type="button" aria-label="Меню навигации" aria-controls="headerNav"
+        <button class="burgerButton" type="button" :aria-label="menuOpen ? 'Закрыть меню' : 'Меню навигации'" aria-controls="headerNav"
             :aria-expanded="menuOpen" @click="menuOpen = !menuOpen">
             <span></span>
             <span></span>
@@ -102,7 +105,7 @@ const menuOpen = ref(false)
             white-space: nowrap;
         }
 
-        button {
+        .callbackButton {
             border: solid 1px var(--color-white);
             border-radius: 2rem;
             background-color: transparent;
@@ -149,7 +152,8 @@ const menuOpen = ref(false)
     }
 
     @media (min-width: 1100px) {
-        padding: 0.5rem clamp(1rem, 3vw, 4rem);
+        padding: 0.5rem var(--section-padding);
+        min-height: var(--desktop-header-height);
 
         nav {
             position: static;
@@ -176,8 +180,8 @@ const menuOpen = ref(false)
 <style>
 @media (max-width: 1099px) {
 
-    html:has(.showNavMobile),
-    body:has(.showNavMobile) {
+    html:has(#headerNav.showNavMobile),
+    body:has(#headerNav.showNavMobile) {
         overflow: hidden;
     }
 }

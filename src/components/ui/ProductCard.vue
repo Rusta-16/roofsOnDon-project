@@ -1,4 +1,5 @@
 <script setup>
+import BaseButton from './BaseButton.vue'
 
 defineProps({
     product: {
