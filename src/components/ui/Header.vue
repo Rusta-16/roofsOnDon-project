@@ -15,7 +15,6 @@ const menuOpen = ref(false)
             <a href="#home" @click="menuOpen = false">Главная</a>
             <a href="#catalog" @click="menuOpen = false">Каталог</a>
             <a href="#services" @click="menuOpen = false">Услуги</a>
-            <a href="#masters" @click="menuOpen = false">Мастера</a>
             <a href="#contacts" @click="menuOpen = false">Контакты</a>
         </nav>
 
