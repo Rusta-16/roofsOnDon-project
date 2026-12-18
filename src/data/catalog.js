@@ -3,7 +3,8 @@ export const categories = [
     { id: 'metal', name: 'Металлическая кровля' },
     { id: 'soft', name: 'Мягкая кровля' },
     { id: 'ceramic', name: 'Керамическая черепица' },
-    { id: 'trim', name: 'Доборные элементы' }
+    { id: 'trim', name: 'Доборные элементы' },
+    {id: 'parts', name: 'Расходные материалы'}
 ]
 
 export const products = [
@@ -12,7 +13,7 @@ export const products = [
         category: 'metal',
         name: 'Металлочерепица',
         description: 'Лёгкое и практичное покрытие',
-        image: '/images/metal.webp',
+        image: '/images/metal.png',
         price: 'от 750 ₽/м²'
     },
     {
@@ -20,7 +21,7 @@ export const products = [
         category: 'metal',
         name: 'Металлопрофиль',
         description: 'Надёжное профилированное покрытие',
-        image: '/images/profile.webp',
+        image: '/images/profile.png',
         price: 'от 550 ₽/м²'
     },
     {
@@ -28,7 +29,7 @@ export const products = [
         category: 'soft',
         name: 'Гибкая черепица',
         description: 'Для крыш сложной формы',
-        image: '/images/soft.webp',
+        image: '/images/soft.png',
         price: 'от 950 ₽/м²'
     },
     {
@@ -36,7 +37,7 @@ export const products = [
         category: 'metal',
         name: 'Клик-фальц',
         description: 'Лаконичный внешний вид',
-        image: '/images/falz.webp',
+        image: '/images/falz.png',
         price: 'от 1 100 ₽/м²'
     },
     {
@@ -44,7 +45,7 @@ export const products = [
         category: 'ceramic',
         name: 'Керамическая черепица',
         description: 'Натуральное покрытие',
-        image: '/images/ceramic.webp',
+        image: '/images/ceramic.png',
         price: 'от 2 500 ₽/м²'
     },
     {
@@ -52,15 +53,15 @@ export const products = [
         category: 'soft',
         name: 'Подкладочные ковры',
         description: 'Дополнительная защита основания',
-        image: '/images/underlay.svg',
+        image: '/images/underlay.png',
         price: 'По запросу'
     },
     {
         id: 'mastic',
-        category: 'soft',
+        category: 'parts',
         name: 'Мастика',
         description: 'Герметизация и фиксация элементов',
-        image: '/images/mastic.svg',
+        image: '/images/mastic.png',
         price: 'По запросу'
     },
     {
@@ -68,23 +69,23 @@ export const products = [
         category: 'soft',
         name: 'Ендовные ковры',
         description: 'Защита внутренних углов кровли',
-        image: '/images/valley.svg',
+        image: '/images/valley.png',
         price: 'По запросу'
     },
     {
         id: 'aerator',
-        category: 'soft',
+        category: 'parts',
         name: 'Коньковый аэратор',
         description: 'Организация вентиляции кровли',
-        image: '/images/aerator.svg',
+        image: '/images/aerator.png',
         price: 'По запросу'
     },
     {
         id: 'osb',
-        category: 'soft',
+        category: 'parts',
         name: 'ОСП-плиты',
         description: 'Сплошное основание под покрытие',
-        image: '/images/osb.svg',
+        image: '/images/osb.png',
         price: 'По запросу'
     },
     {
@@ -92,7 +93,7 @@ export const products = [
         category: 'trim',
         name: 'Металлические доборные элементы',
         description: 'Коньки, планки и примыкания',
-        image: '/images/trim.svg',
+        image: '/images/trim.png',
         price: 'По запросу'
     }
 ]
